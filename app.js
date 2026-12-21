@@ -157,23 +157,34 @@
   }
 
   function renderQR(canvas, text) {
-    if (!canvas) return;
+    if (!canvas || !text) return;
     var ctx = canvas.getContext("2d");
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
-      window.QRCode.toCanvas(canvas, text, { width: canvas.width - 12, margin: 1 }, function (err) {
-        if (err) setError(err);
-      });
+      window.QRCode.toCanvas(
+        canvas,
+        String(text),
+        { width: canvas.width - 16, margin: 1 },
+        function (err) {
+          if (err) {
+            setError(err);
+            drawFallbackQRText(ctx, canvas, String(text), "QR Hata");
+          }
+        }
+      );
       return;
     }
 
-    // QRCode kütüphanesi yoksa okunabilir yedek bilgi çizimi
+    drawFallbackQRText(ctx, canvas, String(text), "QRCode Yok");
+  }
+
+  function drawFallbackQRText(ctx, canvas, text, label) {
     ctx.fillStyle = "#101820";
     ctx.font = "bold 14px monospace";
     ctx.textAlign = "center";
-    ctx.fillText("QR Kütüphanesi Yok", canvas.width / 2, canvas.height / 2 - 12);
+    ctx.fillText(label, canvas.width / 2, canvas.height / 2 - 10);
     ctx.font = "bold 16px monospace";
     ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 14);
   }
