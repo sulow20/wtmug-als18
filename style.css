@@ -1,0 +1,321 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101820;
+  color: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+.topbar {
+  background: #172733;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid #b28b45;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.topbar small {
+  color: #b8c3ca;
+}
+
+.status {
+  font-size: 12px;
+  color: #ffc65c;
+  text-align: right;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 12px;
+}
+
+.panel {
+  background: #1b2b37;
+  border: 1px solid #354a59;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.panel h2 {
+  color: #e8bd70;
+  margin-top: 0;
+}
+
+.my-code {
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: bold;
+  color: #e8bd70;
+  padding: 12px;
+}
+
+canvas {
+  background: white;
+  border: 6px solid white;
+  border-radius: 5px;
+  max-width: 100%;
+}
+
+.muted {
+  color: #aab8c1;
+  font-size: 13px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  background: #0e1921;
+  color: white;
+  border: 1px solid #607786;
+  border-radius: 7px;
+  padding: 12px;
+  text-transform: uppercase;
+}
+
+button {
+  border: 0;
+  background: #c59a50;
+  color: #111820;
+  padding: 11px 15px;
+  margin: 5px 2px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #415969;
+  color: white;
+}
+
+button.danger {
+  background: #bd4242;
+  color: white;
+}
+
+.message {
+  color: #e9c47d;
+  min-height: 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.verification-code {
+  font-size: 45px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  color: #8de0a4;
+  padding: 20px;
+}
+
+.dice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dice {
+  font-size: 65px;
+  font-weight: bold;
+  padding: 15px;
+  color: #e9c47d;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  margin: 12px auto;
+  border: 4px solid #9a7440;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 1;
+  cursor: pointer;
+  font-size: clamp(22px, 7vw, 45px);
+  user-select: none;
+}
+
+.light {
+  background: #e9d9b5;
+}
+
+.dark {
+  background: #816343;
+}
+
+.square.selected {
+  background: #d9bb42;
+}
+
+.square.possible {
+  box-shadow: inset 0 0 0 4px #5aaf72;
+}
+
+.piece {
+  width: 90%;
+  height: 90%;
+  pointer-events: none;
+}
+
+.player-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #e8bd70;
+}
+
+.game-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+  font-size: 13px;
+}
+
+.history {
+  text-align: left;
+  background: #101b23;
+  padding: 10px;
+  border-radius: 7px;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+
+.game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+details summary {
+  cursor: pointer;
+  color: #e8bd70;
+  font-weight: bold;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  background: #101820;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.camera-pip {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  width: 190px;
+  background: #071018;
+  border: 2px solid #c59a50;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px #0009;
+}
+
+.camera-pip.large {
+  width: min(85vw, 360px);
+}
+
+.camera-pip.left {
+  right: auto;
+  left: 12px;
+}
+
+.pip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-size: 11px;
+  padding: 3px;
+}
+
+.pip-header button {
+  padding: 5px 9px;
+  margin: 2px;
+}
+
+#cameraVideo {
+  width: 100%;
+  display: block;
+  min-height: 100px;
+  background: #000;
+  object-fit: cover;
+}
+
+#scanStatus {
+  font-size: 11px;
+  padding: 5px;
+  color: #e8bd70;
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #314c5d;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  display: none;
+  z-index: 10000;
+}
+
+@media(max-width:420px) {
+  .topbar h1 {
+    font-size: 16px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .camera-pip {
+    width: 145px;
+  }
+
+  .game-info {
+    font-size: 11px;
+  }
+}

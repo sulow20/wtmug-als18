@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="QR eşleşmeli P2P çevrimiçi satranç">
+  <title>ALŞ18 - P2P Satranç</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>♟ ALŞ18 SATRANÇ</h1>
+    <small>QR Eşleşmeli • P2P • WebRTC</small>
+  </div>
+  <span id="connectionStatus" class="status">Bağlantı bekleniyor</span>
+</header>
+
+<main class="container">
+
+  <section class="panel" id="matchPanel">
+    <h2>1. Oyuncu Eşleştirme</h2>
+
+    <p>Senin bağlantı kodun:</p>
+    <div id="myCode" class="my-code">Hazırlanıyor...</div>
+
+    <canvas id="myQR" width="240" height="240"></canvas>
+
+    <p class="muted">
+      Rakibinin telefonuyla bu QR kodu okut.
+    </p>
+
+    <hr>
+
+    <h3>Elle kod girerek bağlan</h3>
+    <div class="input-row">
+      <input id="manualCode" maxlength="8"
+        placeholder="8 karakterli kod">
+      <button id="connectButton">Bağlan</button>
+    </div>
+
+    <button id="cameraButton" class="secondary">
+      📷 Kamerayı Aç
+    </button>
+
+    <button id="flipButton" class="secondary">
+      Ön / Arka Kamera
+    </button>
+
+    <button id="testButton" class="secondary">
+      İki Sekme Testi
+    </button>
+
+    <div id="matchMessage" class="message">
+      Rakip bekleniyor.
+    </div>
+  </section>
+
+  <section class="panel hidden" id="verificationPanel">
+    <h2>2. Bağlantı Doğrulama</h2>
+    <p>İki cihazda da aynı kod görünmelidir.</p>
+    <div id="verificationCode" class="verification-code">----</div>
+    <p id="verificationMessage"></p>
+    <button id="verifyButton">Kodlar Aynı</button>
+  </section>
+
+  <section class="panel hidden" id="dicePanel">
+    <h2>3. Karşılıklı Zar Atışı</h2>
+
+    <div class="dice-grid">
+      <div>
+        <h3>Senin zarın</h3>
+        <div id="myDice" class="dice">?</div>
+        <canvas id="diceQR" width="220" height="220"></canvas>
+      </div>
+
+      <div>
+        <h3>Rakibin zarı</h3>
+        <div id="enemyDice" class="dice">?</div>
+        <div id="enemyDiceStatus">QR bekleniyor</div>
+      </div>
+    </div>
+
+    <button id="rollButton">🎲 Zar At</button>
+    <p id="diceMessage" class="message">
+      İki oyuncu da zar atmalıdır.
+    </p>
+  </section>
+
+  <section class="panel hidden" id="gamePanel">
+    <h2>4. Satranç Oyunu</h2>
+
+    <div class="player-info">
+      <span id="opponentInfo">Rakip</span>
+      <span id="opponentCaptured"></span>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div class="player-info">
+      <span id="myInfo">Sen</span>
+      <span id="myCaptured"></span>
+    </div>
+
+    <div class="game-info">
+      <p>Hamle: <b id="moveNumber">1</b></p>
+      <p>Sıra: <b id="turnInfo">Beyaz</b></p>
+      <p>Gecikme: <b id="rtt">-- ms</b></p>
+      <p>Materyal: <b id="material">0</b></p>
+      <p id="gameStatus">Oyun bekleniyor.</p>
+    </div>
+
+    <h3>Hamle Geçmişi (SAN)</h3>
+    <div id="history" class="history"></div>
+
+    <div class="game-controls">
+      <button id="drawButton">Beraberlik Teklif Et</button>
+      <button id="resignButton" class="danger">Pes Et</button>
+      <button id="replayButton">Tekrar Oyna (Yeni Zar)</button>
+      <button id="disconnectButton" class="secondary">
+        Bağlantıyı Kes
+      </button>
+    </div>
+  </section>
+
+  <details class="panel">
+    <summary>Ayarlar & Tanılama</summary>
+
+    <h3>Kamera bilgileri</h3>
+    <pre id="cameraInfo">Kamera henüz açılmadı.</pre>
+
+    <h3>Son hata</h3>
+    <pre id="lastError">Yok</pre>
+
+    <button id="reportButton">Tanılama Raporunu Kopyala</button>
+
+    <h3>Öz testler</h3>
+    <button id="qrTestButton">QR testi</button>
+    <button id="pieceTestButton">Taş renk testi</button>
+    <button id="hashTestButton">SHA-256 testi</button>
+    <pre id="testResults"></pre>
+  </details>
+
+</main>
+
+<!-- Yüzen kamera penceresi -->
+<div id="cameraPip" class="camera-pip">
+  <div class="pip-header">
+    <span>Kamera / QR</span>
+    <button id="pipSizeButton">↗</button>
+    <button id="pipMoveButton">◧</button>
+    <button id="closeCameraButton">×</button>
+  </div>
+  <video id="cameraVideo" autoplay muted playsinline></video>
+  <div id="scanStatus">QR bekleniyor...</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Kütüphaneler -->
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+<script src="./app.js"></script>
+
+</body>
+</html>
